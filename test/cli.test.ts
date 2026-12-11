@@ -9,6 +9,10 @@ test("parseTarget reads host and port", () => {
   assert.deepEqual(parseTarget("localhost:5432"), { host: "localhost", port: 5432 });
 });
 
+test("parseTarget accepts bracketed IPv6", () => {
+  assert.deepEqual(parseTarget("[::1]:5432"), { host: "::1", port: 5432 });
+});
+
 test("parseTarget rejects bare IPv6", () => {
   assert.throws(() => parseTarget("::1:5432"), UsageError);
 });
